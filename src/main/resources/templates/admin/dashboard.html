@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard &mdash; TutorConnect Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-logo">TC</span>
+            <span class="brand-name">TutorConnect</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-item active">
+                <span class="nav-icon">&#9681;</span> Dashboard
+            </a>
+            <a href="/admin/users" class="nav-item">
+                <span class="nav-icon">&#128101;</span> Users
+            </a>
+            <a href="/admin/bookings" class="nav-item">
+                <span class="nav-icon">&#128197;</span> Bookings
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="nav-item nav-logout">
+                <span class="nav-icon">&#10548;</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Dashboard</h2>
+            <div class="topbar-user">
+                <div class="avatar" th:text="${admin.fullName != null ? admin.fullName.substring(0,1) : 'A'}">A</div>
+                <span th:text="${admin.fullName}">Admin</span>
+            </div>
+        </header>
+
+        <!-- Stats grid -->
+        <section class="stats-grid">
+            <div class="stat-card stat-indigo">
+                <div class="stat-value" th:text="${stats.totalStudents}">0</div>
+                <div class="stat-label">Total Students</div>
+                <div class="stat-icon">&#127891;</div>
+            </div>
+            <div class="stat-card stat-teal">
+                <div class="stat-value" th:text="${stats.totalTutors}">0</div>
+                <div class="stat-label">Total Tutors</div>
+                <div class="stat-icon">&#128218;</div>
+            </div>
+            <div class="stat-card stat-amber">
+                <div class="stat-value" th:text="${stats.totalBookings}">0</div>
+                <div class="stat-label">Total Bookings</div>
+                <div class="stat-icon">&#128197;</div>
+            </div>
+            <div class="stat-card stat-rose">
+                <div class="stat-value" th:text="${stats.totalReviews}">0</div>
+                <div class="stat-label">Reviews</div>
+                <div class="stat-icon">&#11088;</div>
+            </div>
+        </section>
+
+        <!-- Booking status breakdown -->
+        <section class="section">
+            <h3 class="section-title">Booking Status Overview</h3>
+            <div class="status-grid">
+                <div class="status-card status-pending">
+                    <div class="status-num" th:text="${stats.pendingBookings}">0</div>
+                    <div class="status-lbl">Pending</div>
+                </div>
+                <div class="status-card status-confirmed">
+                    <div class="status-num" th:text="${stats.confirmedBookings}">0</div>
+                    <div class="status-lbl">Confirmed</div>
+                </div>
+                <div class="status-card status-completed">
+                    <div class="status-num" th:text="${stats.completedBookings}">0</div>
+                    <div class="status-lbl">Completed</div>
+                </div>
+                <div class="status-card status-cancelled">
+                    <div class="status-num" th:text="${stats.cancelledBookings}">0</div>
+                    <div class="status-lbl">Cancelled</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick links -->
+        <section class="section">
+            <h3 class="section-title">Quick Actions</h3>
+            <div class="quick-actions">
+                <a href="/admin/users" class="action-btn">Manage Users</a>
+                <a href="/admin/bookings" class="action-btn action-btn-outline">View All Bookings</a>
+                <a href="/admin/bookings?status=pending" class="action-btn action-btn-warning">Review Pending</a>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

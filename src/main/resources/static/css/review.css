@@ -1,0 +1,188 @@
+/* ================================================================
+   TutorConnect — Review Module Styles
+   Author: Abekoon
+   Usage: link this sheet in any review-related HTML page.
+   ================================================================ */
+
+:root {
+    --review-primary: #ea580c;
+    --review-light:   #fff7ed;
+    --review-dark:    #c2410c;
+    --star-color:     #f59e0b;
+    --text:           #1e293b;
+    --muted:          #64748b;
+    --border:         #e2e8f0;
+    --surface:        #ffffff;
+    --bg:             #f8fafc;
+    --radius:         10px;
+}
+
+/* --- Page base --- */
+.review-page {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    color: var(--text);
+    padding: 2rem 1rem;
+}
+
+/* --- Review submission form --- */
+.review-form-card {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,.08);
+}
+.review-form-card h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--review-primary);
+    margin-bottom: 1.5rem;
+}
+
+/* --- Star rating input --- */
+.star-input {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: .25rem;
+    margin-bottom: 1.25rem;
+}
+.star-input input[type="radio"] { display: none; }
+.star-input label {
+    font-size: 2rem;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: color .15s;
+}
+.star-input input:checked ~ label,
+.star-input label:hover,
+.star-input label:hover ~ label {
+    color: var(--star-color);
+}
+
+/* --- Textarea --- */
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+    margin-bottom: .35rem;
+}
+.form-group textarea {
+    width: 100%;
+    padding: .65rem .9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: .925rem;
+    outline: none;
+    resize: vertical;
+    min-height: 100px;
+    transition: border-color .2s;
+}
+.form-group textarea:focus { border-color: var(--review-primary); }
+
+/* --- Button --- */
+.btn-review {
+    display: inline-block;
+    padding: .7rem 1.5rem;
+    background: var(--review-primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: .925rem;
+    cursor: pointer;
+    transition: background .2s;
+}
+.btn-review:hover { background: var(--review-dark); }
+
+/* --- Review card (read) --- */
+.reviews-section { max-width: 720px; margin: 1.5rem auto; }
+.reviews-section h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.review-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: .9rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    border-left: 4px solid var(--review-primary);
+    transition: transform .2s;
+}
+.review-card:hover { transform: translateX(3px); }
+
+.review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+.reviewer-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--review-light);
+    color: var(--review-primary);
+    font-weight: 800;
+    font-size: .95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.reviewer-name { font-weight: 700; font-size: .95rem; }
+.review-date   { font-size: .78rem; color: var(--muted); }
+
+/* Stars display */
+.stars-display { color: var(--star-color); font-size: 1rem; letter-spacing: .1em; }
+.stars-empty   { color: #e2e8f0; }
+
+.review-comment {
+    font-size: .9rem;
+    color: #334155;
+    line-height: 1.65;
+}
+
+/* --- Tutor summary rating widget --- */
+.rating-summary {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    text-align: center;
+}
+.rating-summary .big-score {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+}
+.rating-summary .stars-display { font-size: 1.4rem; margin: .5rem 0; }
+.rating-summary .review-count  { font-size: .85rem; color: var(--muted); }
+
+/* --- Alerts --- */
+.alert { padding: .85rem 1.25rem; border-radius: 6px; margin-bottom: 1rem; font-size: .875rem; }
+.alert-error   { background: #fee2e2; color: #991b1b; border-left: 4px solid #ef4444; }
+.alert-success { background: #dcfce7; color: #166534; border-left: 4px solid #22c55e; }

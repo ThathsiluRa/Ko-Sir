@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users &mdash; TutorConnect Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-logo">TC</span>
+            <span class="brand-name">TutorConnect</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-item">
+                <span class="nav-icon">&#9681;</span> Dashboard
+            </a>
+            <a href="/admin/users" class="nav-item active">
+                <span class="nav-icon">&#128101;</span> Users
+            </a>
+            <a href="/admin/bookings" class="nav-item">
+                <span class="nav-icon">&#128197;</span> Bookings
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="nav-item nav-logout">
+                <span class="nav-icon">&#10548;</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>User Management</h2>
+            <div class="topbar-user">
+                <div class="avatar" th:text="${admin.fullName != null ? admin.fullName.substring(0,1) : 'A'}">A</div>
+                <span th:text="${admin.fullName}">Admin</span>
+            </div>
+        </header>
+
+        <!-- Flash messages -->
+        <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+        <div class="alert alert-error"   th:if="${error}"   th:text="${error}"></div>
+
+        <!-- Search bar -->
+        <div class="toolbar">
+            <input type="text" id="userSearch" class="search-input"
+                   placeholder="Search by name, email or role..." oninput="filterTable(this, 'userTable')">
+            <span class="total-badge" th:text="${users.size()} + ' users'">0 users</span>
+        </div>
+
+        <!-- Users table -->
+        <div class="table-wrapper">
+            <table class="data-table" id="userTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}"></td>
+                        <td th:text="${user.fullName}"></td>
+                        <td><code th:text="${user.username}"></code></td>
+                        <td th:text="${user.email}"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${user.role.name() == 'ADMIN'} ? 'badge-admin' :
+                                                  (${user.role.name() == 'TUTOR'} ? 'badge-tutor' : 'badge-student')"
+                                  th:text="${user.role}"></span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${user.active} ? 'badge-active' : 'badge-inactive'"
+                                  th:text="${user.active} ? 'Active' : 'Inactive'"></span>
+                        </td>
+                        <td th:text="${#temporals.format(user.createdAt, 'dd MMM yyyy')}"></td>
+                        <td class="actions-cell">
+                            <form method="post"
+                                  th:action="@{/admin/users/{id}/toggle(id=${user.id})}"
+                                  style="display:inline">
+                                <button type="submit" class="btn btn-sm btn-outline"
+                                        th:text="${user.active} ? 'Deactivate' : 'Activate'">Toggle</button>
+                            </form>
+                            <form method="post"
+                                  th:action="@{/admin/users/{id}/delete(id=${user.id})}"
+                                  style="display:inline"
+                                  onsubmit="return confirm('Delete this user? This cannot be undone.')">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${users.isEmpty()}">
+                        <td colspan="8" class="empty-state">No users found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>

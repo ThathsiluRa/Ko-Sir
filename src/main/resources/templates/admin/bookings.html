@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings &mdash; TutorConnect Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-logo">TC</span>
+            <span class="brand-name">TutorConnect</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-item">
+                <span class="nav-icon">&#9681;</span> Dashboard
+            </a>
+            <a href="/admin/users" class="nav-item">
+                <span class="nav-icon">&#128101;</span> Users
+            </a>
+            <a href="/admin/bookings" class="nav-item active">
+                <span class="nav-icon">&#128197;</span> Bookings
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/admin/logout" class="nav-item nav-logout">
+                <span class="nav-icon">&#10548;</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <h2>Bookings</h2>
+            <div class="topbar-user">
+                <div class="avatar" th:text="${admin.fullName != null ? admin.fullName.substring(0,1) : 'A'}">A</div>
+                <span th:text="${admin.fullName}">Admin</span>
+            </div>
+        </header>
+
+        <!-- Status filter tabs -->
+        <div class="filter-tabs">
+            <a href="/admin/bookings"
+               class="filter-tab" th:classappend="${selectedStatus == null} ? ' filter-tab-active' : ''">All</a>
+            <a th:each="s : ${statuses}"
+               th:href="@{/admin/bookings(status=${s.name()})}"
+               class="filter-tab"
+               th:classappend="${selectedStatus != null and selectedStatus.equalsIgnoreCase(s.name())} ? ' filter-tab-active' : ''"
+               th:text="${s.name()}">Status</a>
+        </div>
+
+        <!-- Search -->
+        <div class="toolbar">
+            <input type="text" id="bookingSearch" class="search-input"
+                   placeholder="Search by student, tutor or subject..."
+                   oninput="filterTable(this, 'bookingTable')">
+            <span class="total-badge" th:text="${bookings.size()} + ' bookings'">0 bookings</span>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="data-table" id="bookingTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Tutor</th>
+                        <th>Subject</th>
+                        <th>Scheduled</th>
+                        <th>Duration</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="b : ${bookings}">
+                        <td th:text="${b.id}"></td>
+                        <td th:text="${b.student.fullName}"></td>
+                        <td th:text="${b.tutor.fullName}"></td>
+                        <td th:text="${b.subject}"></td>
+                        <td th:text="${#temporals.format(b.scheduledTime, 'dd MMM yyyy HH:mm')}"></td>
+                        <td th:text="${b.durationMinutes} + ' min'"></td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${b.status.name() == 'PENDING'}    ? 'badge-pending' :
+                                                  (${b.status.name() == 'CONFIRMED'} ? 'badge-confirmed' :
+                                                  (${b.status.name() == 'COMPLETED'} ? 'badge-completed' :
+                                                   'badge-cancelled'))"
+                                  th:text="${b.status}"></span>
+                        </td>
+                        <td th:text="${#temporals.format(b.createdAt, 'dd MMM yyyy')}"></td>
+                    </tr>
+                    <tr th:if="${bookings.isEmpty()}">
+                        <td colspan="8" class="empty-state">No bookings found.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>
