@@ -1,23 +1,12 @@
 package com.tutorconnect.tutor;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 
-/**
- * Represents a weekly recurring time slot when a tutor is available.
- * e.g. MONDAY 09:00 – 12:00
- * Author: Mohotty
- */
 @Entity
 @Table(name = "tutor_availabilities")
-@Getter
-@Setter
-@NoArgsConstructor
 public class TutorAvailability {
 
     @Id
@@ -38,11 +27,22 @@ public class TutorAvailability {
     @Column(nullable = false)
     private LocalTime endTime;
 
-    public TutorAvailability(Tutor tutor, DayOfWeek dayOfWeek,
-                              LocalTime startTime, LocalTime endTime) {
+    public TutorAvailability() {}
+
+    public TutorAvailability(Tutor tutor, DayOfWeek dayOfWeek, LocalTime startTime, LocalTime endTime) {
         this.tutor     = tutor;
         this.dayOfWeek = dayOfWeek;
         this.startTime = startTime;
         this.endTime   = endTime;
     }
+
+    public Long      getId()               { return id; }
+    public Tutor     getTutor()            { return tutor; }
+    public void      setTutor(Tutor v)     { this.tutor = v; }
+    public DayOfWeek getDayOfWeek()        { return dayOfWeek; }
+    public void      setDayOfWeek(DayOfWeek v) { this.dayOfWeek = v; }
+    public LocalTime getStartTime()        { return startTime; }
+    public void      setStartTime(LocalTime v) { this.startTime = v; }
+    public LocalTime getEndTime()          { return endTime; }
+    public void      setEndTime(LocalTime v)   { this.endTime = v; }
 }

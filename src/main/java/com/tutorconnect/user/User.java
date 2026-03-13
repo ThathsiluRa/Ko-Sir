@@ -3,21 +3,11 @@ package com.tutorconnect.user;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/**
- * Base entity representing every person who can log in to TutorConnect.
- * Subclasses (Student, Tutor) extend the domain-specific data via @OneToOne.
- */
 @Entity
 @Table(name = "users")
-@Getter
-@Setter
-@NoArgsConstructor
 public class User {
 
     @Id
@@ -30,7 +20,7 @@ public class User {
 
     @NotBlank
     @Column(nullable = false)
-    private String password;   // stored as plain text for simplicity (students)
+    private String password;
 
     @Email
     @NotBlank
@@ -50,6 +40,8 @@ public class User {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    public User() {}
+
     public User(String username, String password, String email, String fullName, Role role) {
         this.username  = username;
         this.password  = password;
@@ -57,4 +49,19 @@ public class User {
         this.fullName  = fullName;
         this.role      = role;
     }
+
+    public Long getId()                      { return id; }
+    public String getUsername()              { return username; }
+    public void   setUsername(String v)      { this.username = v; }
+    public String getPassword()              { return password; }
+    public void   setPassword(String v)      { this.password = v; }
+    public String getEmail()                 { return email; }
+    public void   setEmail(String v)         { this.email = v; }
+    public String getFullName()              { return fullName; }
+    public void   setFullName(String v)      { this.fullName = v; }
+    public Role   getRole()                  { return role; }
+    public void   setRole(Role v)            { this.role = v; }
+    public boolean isActive()               { return active; }
+    public void   setActive(boolean v)       { this.active = v; }
+    public LocalDateTime getCreatedAt()      { return createdAt; }
 }

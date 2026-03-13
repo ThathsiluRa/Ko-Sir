@@ -2,20 +2,9 @@ package com.tutorconnect.student;
 
 import com.tutorconnect.user.User;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
-/**
- * Student entity.
- * One-to-one relationship with User.
- * Author: Januka
- */
 @Entity
 @Table(name = "students")
-@Getter
-@Setter
-@NoArgsConstructor
 public class Student {
 
     @Id
@@ -29,9 +18,11 @@ public class Student {
     @Column(unique = true)
     private String studentNumber;
 
-    private String program;   // e.g. "Computer Science", "Mathematics"
+    private String program;
 
-    private int yearOfStudy;  // 1 – 4
+    private int yearOfStudy;
+
+    public Student() {}
 
     public Student(User user, String studentNumber, String program, int yearOfStudy) {
         this.user          = user;
@@ -40,12 +31,16 @@ public class Student {
         this.yearOfStudy   = yearOfStudy;
     }
 
-    // Convenience getter so controllers don't need to unwrap
-    public String getFullName() {
-        return user != null ? user.getFullName() : "";
-    }
+    public Long   getId()                       { return id; }
+    public User   getUser()                     { return user; }
+    public void   setUser(User v)               { this.user = v; }
+    public String getStudentNumber()            { return studentNumber; }
+    public void   setStudentNumber(String v)    { this.studentNumber = v; }
+    public String getProgram()                  { return program; }
+    public void   setProgram(String v)          { this.program = v; }
+    public int    getYearOfStudy()              { return yearOfStudy; }
+    public void   setYearOfStudy(int v)         { this.yearOfStudy = v; }
 
-    public String getEmail() {
-        return user != null ? user.getEmail() : "";
-    }
+    public String getFullName() { return user != null ? user.getFullName() : ""; }
+    public String getEmail()    { return user != null ? user.getEmail()    : ""; }
 }

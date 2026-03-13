@@ -6,22 +6,11 @@ import com.tutorconnect.tutor.Tutor;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/**
- * Review left by a Student for a Tutor after a completed session.
- * One booking can only have one review.
- * Author: Abekoon
- */
 @Entity
 @Table(name = "reviews")
-@Getter
-@Setter
-@NoArgsConstructor
 public class Review {
 
     @Id
@@ -50,6 +39,8 @@ public class Review {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    public Review() {}
+
     public Review(Booking booking, Student student, Tutor tutor, int rating, String comment) {
         this.booking  = booking;
         this.student  = student;
@@ -57,4 +48,17 @@ public class Review {
         this.rating   = rating;
         this.comment  = comment;
     }
+
+    public Long          getId()               { return id; }
+    public Booking       getBooking()          { return booking; }
+    public void          setBooking(Booking v) { this.booking = v; }
+    public Student       getStudent()          { return student; }
+    public void          setStudent(Student v) { this.student = v; }
+    public Tutor         getTutor()            { return tutor; }
+    public void          setTutor(Tutor v)     { this.tutor = v; }
+    public int           getRating()           { return rating; }
+    public void          setRating(int v)      { this.rating = v; }
+    public String        getComment()          { return comment; }
+    public void          setComment(String v)  { this.comment = v; }
+    public LocalDateTime getCreatedAt()        { return createdAt; }
 }

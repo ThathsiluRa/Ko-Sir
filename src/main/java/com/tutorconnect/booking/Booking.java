@@ -3,21 +3,11 @@ package com.tutorconnect.booking;
 import com.tutorconnect.student.Student;
 import com.tutorconnect.tutor.Tutor;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 
-/**
- * A booking represents a scheduled tutoring session between a Student and a Tutor.
- * Author: Amaranayaka
- */
 @Entity
 @Table(name = "bookings")
-@Getter
-@Setter
-@NoArgsConstructor
 public class Booking {
 
     @Id
@@ -35,7 +25,6 @@ public class Booking {
     @Column(nullable = false)
     private LocalDateTime scheduledTime;
 
-    /** Session duration in minutes. */
     private int durationMinutes = 60;
 
     private String subject;
@@ -50,6 +39,8 @@ public class Booking {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    public Booking() {}
+
     public Booking(Student student, Tutor tutor, LocalDateTime scheduledTime,
                    int durationMinutes, String subject, String notes) {
         this.student         = student;
@@ -59,4 +50,21 @@ public class Booking {
         this.subject         = subject;
         this.notes           = notes;
     }
+
+    public Long          getId()                        { return id; }
+    public Student       getStudent()                   { return student; }
+    public void          setStudent(Student v)          { this.student = v; }
+    public Tutor         getTutor()                     { return tutor; }
+    public void          setTutor(Tutor v)              { this.tutor = v; }
+    public LocalDateTime getScheduledTime()             { return scheduledTime; }
+    public void          setScheduledTime(LocalDateTime v) { this.scheduledTime = v; }
+    public int           getDurationMinutes()           { return durationMinutes; }
+    public void          setDurationMinutes(int v)      { this.durationMinutes = v; }
+    public String        getSubject()                   { return subject; }
+    public void          setSubject(String v)           { this.subject = v; }
+    public String        getNotes()                     { return notes; }
+    public void          setNotes(String v)             { this.notes = v; }
+    public BookingStatus getStatus()                    { return status; }
+    public void          setStatus(BookingStatus v)     { this.status = v; }
+    public LocalDateTime getCreatedAt()                 { return createdAt; }
 }
