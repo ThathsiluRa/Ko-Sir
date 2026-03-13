@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews — TutorConnect Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+<div class="app">
+
+    <div th:replace="~{admin/fragments :: sidebar('reviews')}"></div>
+
+    <main class="main">
+        <div th:replace="~{admin/fragments :: topbar('Reviews','Student feedback and tutor ratings')}"></div>
+
+        <div class="page-content">
+            <div class="panel">
+                <div class="toolbar">
+                    <div class="search-wrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" class="search-input" placeholder="Search by student or tutor name…"
+                               oninput="filterTable(this,'reviewTable')">
+                    </div>
+                    <span class="count-badge" th:text="${reviews.size()} + ' reviews'">0 reviews</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="data-table" id="reviewTable">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Student</th>
+                                <th>Tutor</th>
+                                <th>Rating</th>
+                                <th>Comment</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="r : ${reviews}">
+                                <td class="td-muted" th:text="${r.id}"></td>
+                                <td style="font-weight:600" th:text="${r.student.fullName}"></td>
+                                <td th:text="${r.tutor.fullName}"></td>
+                                <td>
+                                    <div class="stars-display">
+                                        <th:block th:each="i : ${#numbers.sequence(1,5)}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                                 viewBox="0 0 24 24" stroke="none"
+                                                 th:attr="fill=${i <= r.rating ? '#f59e0b' : '#334155'}">
+                                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                            </svg>
+                                        </th:block>
+                                        <span class="td-muted" style="font-size:.8rem" th:text="'(' + ${r.rating} + '/5)'"></span>
+                                    </div>
+                                </td>
+                                <td style="max-width:280px">
+                                    <div class="comment-preview" th:text="${r.comment}"></div>
+                                </td>
+                                <td class="td-muted"
+                                    th:text="${#temporals.format(r.createdAt, 'dd MMM yyyy')}"></td>
+                            </tr>
+                            <tr class="empty-row" th:if="${reviews.isEmpty()}">
+                                <td colspan="6">No reviews yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+</body>
+</html>
